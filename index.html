@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TitikSinggah | Catatan Perjalanan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,300&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f2f8f9',
+                            900: '#1a3636',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for Lightbox */
+        #lightbox {
+            transition: opacity 0.3s ease;
+        }
+        .hide-scroll {
+            overflow: hidden;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2021&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-brand-50 selection:bg-brand-900 selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-serif font-bold text-white tracking-wide">TitikSinggah.</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#cerita" class="text-white hover:text-gray-300 font-medium transition">Cerita</a>
+                <a href="#galeri" class="text-white hover:text-gray-300 font-medium transition">Galeri</a>
+                <a href="#tentang" class="text-white hover:text-gray-300 font-medium transition">Tentang</a>
+            </div>
+            <!-- Mobile menu button -->
+            <button class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="h-screen hero-bg flex items-center justify-center text-center px-4 relative">
+        <div class="max-w-3xl z-10 text-white mt-16">
+            <span class="uppercase tracking-[0.3em] text-sm md:text-base font-semibold mb-4 block opacity-80">Jelajah . Resapi . Abadikan</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight">Menemukan Makna di Setiap Singgah</h1>
+            <p class="text-lg md:text-xl font-light opacity-90 mb-10">Kumpulan detail perjalanan, lanskap memukau, dan cerita yang tak tertulis di peta.</p>
+            <a href="#cerita" class="inline-block border border-white text-white px-8 py-3 rounded-full hover:bg-white hover:text-brand-900 transition-colors duration-300 font-medium">Mulai Menjelajah</a>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-white opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <!-- Cerita Perjalanan (Journeys) -->
+    <section id="cerita" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-serif font-bold text-brand-900 mb-4">Jejak Perjalanan</h2>
+            <div class="h-1 w-20 bg-brand-900 mx-auto rounded"></div>
+            <p class="mt-6 text-gray-600 max-w-2xl mx-auto">Catatan mendetail dari tempat-tempat yang pernah menjadi titik singgah. Bukan sekadar destinasi, tapi sebuah pengalaman.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- Card 1 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group flex flex-col">
+                <div class="overflow-hidden h-64">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop" alt="Bali" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="p-8 flex-1 flex flex-col">
+                    <span class="text-sm font-bold tracking-wider text-teal-600 uppercase mb-2">Nusa Penida, Bali</span>
+                    <h3 class="text-2xl font-serif font-bold text-gray-900 mb-3">Tebing Kelingking & Laut Lepas</h3>
+                    <p class="text-gray-600 mb-6 flex-1 text-sm leading-relaxed">Perjalanan darat 2 jam menyusuri jalan berbatu yang terbayar lunas. Birunya Samudra Hindia berpadu dengan formasi tebing kapur ikonik. Angin laut yang kuat mengingatkan betapa kecilnya kita di hadapan alam.</p>
+                    <button class="self-start text-brand-900 font-semibold border-b border-brand-900 hover:text-teal-600 hover:border-teal-600 transition-colors">Baca Selengkapnya</button>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group flex flex-col">
+                <div class="overflow-hidden h-64">
+                    <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=1000&auto=format&fit=crop" alt="Sumba" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="p-8 flex-1 flex flex-col">
+                    <span class="text-sm font-bold tracking-wider text-teal-600 uppercase mb-2">Sumba Timur, NTT</span>
+                    <h3 class="text-2xl font-serif font-bold text-gray-900 mb-3">Padang Sabana & Kuda Liar</h3>
+                    <p class="text-gray-600 mb-6 flex-1 text-sm leading-relaxed">Bukit Wairinding di kala senja memberikan magis tersendiri. Rerumputan emas sejauh mata memandang, bersahut dengan ringkik kuda liar. Keheningan absolut yang memberikan ketenangan batin terdalam.</p>
+                    <button class="self-start text-brand-900 font-semibold border-b border-brand-900 hover:text-teal-600 hover:border-teal-600 transition-colors">Baca Selengkapnya</button>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group flex flex-col">
+                <div class="overflow-hidden h-64">
+                    <img src="https://images.unsplash.com/photo-1590622947118-2e118ba84803?q=80&w=1000&auto=format&fit=crop" alt="Rinjani" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="p-8 flex-1 flex flex-col">
+                    <span class="text-sm font-bold tracking-wider text-teal-600 uppercase mb-2">Lombok, NTB</span>
+                    <h3 class="text-2xl font-serif font-bold text-gray-900 mb-3">Puncak Anjani & Segara Anak</h3>
+                    <p class="text-gray-600 mb-6 flex-1 text-sm leading-relaxed">Pendakian 3 hari 2 malam yang menguji fisik dan mental. Trek berpasir menuju puncak di suhu minus derajat, disusul pemandangan epik kawah Segara Anak dan Gunung Barujari yang tak ada duanya.</p>
+                    <button class="self-start text-brand-900 font-semibold border-b border-brand-900 hover:text-teal-600 hover:border-teal-600 transition-colors">Baca Selengkapnya</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Galeri (Gallery) -->
+    <section id="galeri" class="bg-brand-900 py-24 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-4">Galeri Lensa</h2>
+                <div class="h-1 w-20 bg-teal-500 mx-auto rounded"></div>
+                <p class="mt-6 text-gray-300 max-w-2xl mx-auto">Membekukan momen. Klik pada foto untuk melihat detail resolusi tinggi.</p>
+            </div>
+
+            <!-- CSS Grid for Gallery -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4">
+                <!-- Gallery Item (Clickable for modal) -->
+                <div class="aspect-square overflow-hidden cursor-pointer group" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?q=80&w=1000&auto=format&fit=crop" alt="Pantai" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden cursor-pointer group" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?q=80&w=1000&auto=format&fit=crop" alt="Hutan" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden cursor-pointer group lg:col-span-2 lg:row-span-2" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1000&auto=format&fit=crop" alt="Perahu Danau" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden cursor-pointer group" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1000&auto=format&fit=crop" alt="Gunung" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden cursor-pointer group" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop" alt="Jalan" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden cursor-pointer group" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=1000&auto=format&fit=crop" alt="Budaya" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="aspect-square overflow-hidden cursor-pointer group" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1504280654060-60b64beaf7c1?q=80&w=1000&auto=format&fit=crop" alt="Tenda" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Section -->
+    <section id="tentang" class="py-24 px-6 max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-5xl font-serif font-bold text-brand-900 mb-8">Di Balik TitikSinggah</h2>
+        <img src="https://images.unsplash.com/photo-1520116468816-95b69f847357?q=80&w=500&auto=format&fit=crop" alt="Author" class="w-32 h-32 rounded-full mx-auto object-cover mb-8 shadow-xl">
+        <p class="text-gray-600 text-lg leading-relaxed mb-8">
+            Saya mengabadikan setiap kilometer yang dilalui. TitikSinggah dibangun bukan hanya sebagai pameran foto, melainkan arsip pengalaman. Dari jalanan berdebu di pedalaman, puncak gunung yang membeku, hingga birunya lautan lepas. 
+        </p>
+        <a href="mailto:halo@titiksinggah.com" class="inline-block bg-brand-900 text-white px-8 py-3 rounded-full hover:bg-gray-800 transition shadow-lg font-medium">Sapa Saya</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-10 border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-2xl font-serif font-bold text-white mb-4 md:mb-0">TitikSinggah.</div>
+            <p class="text-sm">© 2026 TitikSinggah. Dibuat dengan HTML murni & Tailwind.</p>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white transition">Instagram</a>
+                <a href="#" class="hover:text-white transition">Twitter</a>
+                <a href="#" class="hover:text-white transition">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[60] bg-black bg-opacity-95 hidden items-center justify-center opacity-0">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-gray-300 z-[70] focus:outline-none">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <img id="lightbox-img" src="" alt="Zoomed image" class="max-w-[95%] max-h-[90vh] object-contain transition-transform duration-300 scale-95 shadow-2xl">
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-brand-900', 'shadow-lg');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('py-3');
+            } else {
+                navbar.classList.remove('bg-brand-900', 'shadow-lg', 'py-3');
+                navbar.classList.add('bg-transparent', 'py-4');
+            }
+        });
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(element) {
+            const imgSrc = element.querySelector('img').src;
+            // Upgrade image resolution for lightbox if using Unsplash
+            const highResSrc = imgSrc.replace('w=1000', 'w=2000'); 
+            
+            lightboxImg.src = highResSrc;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            
+            // Trigger reflow
+            void lightbox.offsetWidth; 
+            
+            lightbox.classList.remove('opacity-0');
+            lightboxImg.classList.remove('scale-95');
+            lightboxImg.classList.add('scale-100');
+            document.body.classList.add('hide-scroll');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            lightboxImg.classList.remove('scale-100');
+            lightboxImg.classList.add('scale-95');
+            
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.classList.remove('hide-scroll');
+                lightboxImg.src = '';
+            }, 300); // Matches transition duration
+        }
+
+        // Close lightbox on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
